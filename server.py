@@ -17,6 +17,8 @@ def index():
 def detect_emotion():
     """Analyze the submitted text and format the resulting scores."""
     scores = emotion_detector(request.args.get("textToAnalyze", ""))
+    if scores["dominant_emotion"] is None:
+        return "Invalid text! Please try again!"
     return (
         f"For the given statement, the system response is 'anger': {scores['anger']}, "
         f"'disgust': {scores['disgust']}, 'fear': {scores['fear']}, "
