@@ -15,7 +15,7 @@ def index():
 
 @app.get("/emotionDetector")
 def detect_emotion():
-    """Analyze the submitted text and format the resulting scores."""
+    """Return formatted emotion scores or an error message for invalid text."""
     scores = emotion_detector(request.args.get("textToAnalyze", ""))
     if scores["dominant_emotion"] is None:
         return "Invalid text! Please try again!"
